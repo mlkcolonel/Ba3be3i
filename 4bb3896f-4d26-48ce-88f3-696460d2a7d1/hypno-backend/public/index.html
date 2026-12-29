@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS · page de profil</title>
+<meta name="description" content="Page de profil style Hypnospace avec journal de visites et dashboard admin.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<div class="desk">
+  <div class="topbar">
+    <i class="lg"></i><span class="m">Fichier</span><span class="m">Édition</span><span class="m">Affichage</span><span class="m">Aide</span>
+    <span class="grow"></span>
+    <span class="tray"><i></i><i></i><i></i></span>
+  </div>
+
+  <div class="win">
+    <div class="tb"><i class="ic"></i>Hypnospace Explorer<span class="grow"></span><b>_</b><b>□</b><b class="x">×</b></div>
+    <div class="tabs">
+      <div class="tab" data-p="hub">HS Zone Hub</div>
+      <div class="tab" data-p="cp">Coolpunk Paradise</div>
+      <div class="tab on" data-p="profile">cooler_than_u</div>
+      <div class="tab" data-p="log">Journal visiteur</div>
+      <div class="tab" data-p="admin">Admin</div>
+    </div>
+    <div class="body">
+
+      <div class="page" id="p-hub">
+        <div class="hdr"><h2>HS Zone Hub</h2><p>annuaire des zones — 1999</p></div>
+        <div class="zones">
+          <div class="zone"><b>Coolpunk Paradise</b><p>la zone la plus cool du réseau</p><button class="btn sm" data-go="cp">entrer</button></div>
+          <div class="zone"><b>Cyberworlds</b><p>rendu 3D, ça rame, c'est beau</p><button class="btn sm" data-go="profile">entrer</button></div>
+          <div class="zone"><b>Sad Kiddie Zone</b><p>des larmes et des gifs</p><button class="btn sm" data-go="profile">entrer</button></div>
+        </div>
+        <div class="note">ce hub est un décor. la vraie page, c'est l'onglet juste à droite.</div>
+      </div>
+
+      <div class="page" id="p-cp">
+        <div class="hdr"><h2>Coolpunk Paradise</h2><p>zone officielle des gens cools</p></div>
+        <div class="pane">
+          <p class="big">bienvenue au <span class="m">paradis</span>.</p>
+          <p>ici on poste des skulls, on écoute des midis et on dit du mal de Hypnospace.</p>
+          <p class="dim">membres : 1 204 · créée le 12/03/1999 · modérée par personne</p>
+          <button class="btn pri" data-go="profile">voir ma page</button>
+        </div>
+      </div>
+
+      <div class="page on" id="p-profile">
+        <div class="hdr"><h2 id="hdrTitle">Données du citoyen — page de cooler_than_u</h2><p id="hdrUrl">Page Hypnospace de cooler_than_u</p></div>
+        <div class="pane">
+          <div class="skull" id="skull"></div>
+          <h1><span id="pseudo">cooler_than_u</span><span class="cur"></span></h1>
+          <p class="big" id="tagline">Hey, I'm cooler_than_u. You can call me Kenny.</p>
+          <p class="g" id="about">HYPNOSPACE SUCKS.<br>CYBERWORLDS IS WAY BETTER.<br>FIND ME ON THERE.</p>
+          <p class="dim" id="disclaimer">Disclaimer: I found the art on this page on another website.</p>
+
+          <div class="sec">liens</div>
+          <p><a class="lnk" id="lnk1" href="#" target="_blank" rel="noopener">→ Mon profil Discord</a><br><a class="lnk" id="lnk2" href="#" target="_blank" rel="noopener">→ Ma zone Coolpunk</a><br><a class="lnk" id="lnk3" href="#" target="_blank" rel="noopener">→ Mon journal</a></p>
+
+          <div class="sec">badges</div>
+          <div class="badges">
+            <span class="badge">coolpunk</span><span class="badge p">night owl</span><span class="badge t">midi head</span><span class="badge">skull collector</span><span class="badge p">hs refugee</span>
+          </div>
+
+          <div class="sec">compteur</div>
+          <p>visiteurs : <span class="ctr" id="counter">000000</span> <span class="dim">· depuis le début des temps</span></p>
+
+          <div class="sec">livre d'or</div>
+          <div id="gbList"></div>
+          <div class="row" style="margin-top:6px">
+            <input class="field" id="gbName" placeholder="ton pseudo" style="flex:0 0 130px;margin:0" maxlength="24">
+            <input class="field" id="gbMsg" placeholder="laisse un message" style="flex:1;margin:0" maxlength="180">
+            <button class="btn grn" id="gbSend">signer</button>
+          </div>
+          <div class="err" id="gbErr"></div>
+
+          <div class="sec">édition</div>
+          <div class="row">
+            <button class="btn" id="editBtn">éditer la page</button>
+            <button class="btn grn" id="saveBtn" style="display:none">enregistrer</button>
+            <span class="dim" id="editHint">le contenu reste dans ce navigateur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="p-log">
+        <div class="hdr"><h2>Journal visiteur</h2><p>voilà ce que cette page sait de toi</p></div>
+        <div class="pane" id="logPane">
+          <p class="dim">collecte en cours...</p>
+        </div>
+        <div class="note">
+          IP résolue côté serveur, puis empreinte technique côté navigateur. les données partent dans le stockage du serveur, visibles seulement depuis l'admin.
+        </div>
+      </div>
+
+      <div class="page" id="p-admin">
+        <div class="hdr"><h2>Dashboard administrateur</h2><p>zone protégée</p></div>
+        <div id="adminZone"></div>
+      </div>
+
+    </div>
+    <div class="player">
+      <div class="pbtn" id="playBtn">▶</div>
+      <div class="pbtn">■</div>
+      <div class="mq"><span id="mqText">now playing: cool hypnospace anthem ░░░ now playing: cool hypnospace anthem ░░░ </span></div>
+      <div class="pbtn">♪</div>
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <div class="start">démarrer</div>
+    <div class="start" id="lockBtn">verrouiller</div>
+    <span class="grow"></span>
+    <div class="clk" id="clk">--:--</div>
+  </div>
+</div>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>
